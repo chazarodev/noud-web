@@ -1,5 +1,6 @@
 import { Mosaic, type MosaicItem } from "@/components/mosaic/Mosaic";
 import { ContactTile, HeroTile, HintTile, NodeTile, ProjectsHeaderTile } from "@/components/mosaic/tiles";
+import { buildConstellation } from "@/lib/constellation";
 import { getAllNodes, type NoudNode } from "@/lib/nodes";
 
 const ANCHOR: Partial<Record<NoudNode["type"], string>> = {
@@ -99,9 +100,21 @@ export default async function Home() {
     .sort((a, b) => a.order - b.order)
     .map(({ order: _order, ...item }) => item);
 
+  // En pantallas ultra anchas los nodos se dispersan. La presentación queda cerca
+  // del centro, que es donde primero cae la vista (y más en un monitor curvo).
+  const constellation = buildConstellation(
+    items.map(({ id, cols, rows, connections }) => ({
+      id,
+      cols,
+      rows,
+      connections,
+      focus: id === "inicio" ? { x: 0.4, y: 0.36 } : undefined,
+    })),
+  );
+
   return (
     <main>
-      <Mosaic items={items} />
+      <Mosaic items={items} constellation={constellation} />
     </main>
   );
 }

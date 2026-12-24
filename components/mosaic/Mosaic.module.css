@@ -17,7 +17,8 @@
   overflow: hidden;
   border-radius: var(--radius-xl);
   color: var(--fg);
-  transition: opacity 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+  transition: opacity 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease,
+    translate 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .tile[data-color="indigo"] { background: var(--tile-indigo); --fg: var(--tile-cream); --circle: var(--tile-mint); }
@@ -127,13 +128,59 @@
 }
 
 .draw {
-  stroke-dasharray: 2000;
-  stroke-dashoffset: 2000;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
   animation: draw 0.6s ease forwards;
 }
 
 @keyframes draw {
   to { stroke-dashoffset: 0; }
+}
+
+.rest {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.rest path {
+  fill: none;
+  stroke: var(--page-ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 1 9;
+}
+
+/* ---------- Constelación (pantallas ultra anchas) ----------
+   Se activa por proporción, no solo por ancho: un monitor 16:9, por grande
+   que sea, conserva el mosaico. Las posiciones salen de lib/constellation.ts. */
+@media (min-width: 2200px) and (min-aspect-ratio: 21/10) {
+  .grid {
+    --field-w: calc(100vw - 96px);
+    --field-min: var(--ha);
+    --field-h: clamp(var(--field-min), 100vh - 180px, max(1500px, var(--field-min)));
+    height: var(--field-h);
+    align-content: start;
+  }
+  .tile {
+    --px: var(--ax);
+    --py: var(--ay);
+    grid-area: var(--row) / var(--col) / span var(--rows) / span var(--cols);
+    translate:
+      calc(var(--px) * (var(--field-w) - var(--w)) - (var(--field-w) - 1280px) / 2 - var(--left))
+      calc(var(--py) * (var(--field-h) - var(--h)) - var(--top));
+  }
+  .rest { opacity: 0.55; }
+  .rest[data-dim] { opacity: 0.12; }
+}
+
+@media (min-width: 3000px) and (min-aspect-ratio: 21/10) {
+  .grid { --field-min: var(--hb); }
+  .tile { --px: var(--bx); --py: var(--by); }
 }
 
 /* ---------- Responsive ---------- */

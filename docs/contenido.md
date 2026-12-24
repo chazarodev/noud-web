@@ -45,6 +45,13 @@ tile:                      # opcional; si no lo pones: 3×2, crema, al final
 
 Tiles fijos (presentación, ayuda, proyectos y contacto): `app/page.tsx`, con `order` 0, 65, 70 y 1000.
 
+## Constelación (pantallas ultra anchas)
+
+A partir de 2200px de ancho y una proporción de 21:10 o más, el mosaico se dispersa por toda la ventana. No hay que configurar nada por nodo: las posiciones se calculan solas al compilar, a partir de su lugar en el mosaico y de sus `connections`. Agregar o quitar un nodo puede reacomodar a los demás.
+
+- Cálculo de posiciones: `lib/constellation.ts`. Para probar otro acomodo, cambia la semilla en `random(20)`.
+- Cuándo se activa: las media queries de `components/mosaic/Mosaic.module.css` (y la constante `WIDE` en `Mosaic.tsx`, que debe coincidir).
+
 ## Componentes dentro del MDX
 
 ```mdx
